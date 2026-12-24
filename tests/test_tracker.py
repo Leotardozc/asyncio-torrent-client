@@ -66,3 +66,15 @@ class TrackerResponseTest(unittest.TestCase):
         response = TrackerResponse(self.ok_response)
 
         self.assertEqual(50, len(response.peers))
+
+    def test_successful_response_peer_dictionaries(self):
+        response = TrackerResponse(OrderedDict([
+            (b'interval', 1800),
+            (b'peers', [
+                OrderedDict([(b'ip', b'192.168.0.10'),
+                             (b'peer id', b'-PC0001-123456789012'),
+                             (b'port', 6881)]),
+                OrderedDict([(b'ip', b'10.0.0.5'), (b'port', 51413)])])]))
+
+        self.assertEqual([('192.168.0.10', 6881), ('10.0.0.5', 51413)],
+                         response.peers)

@@ -81,9 +81,8 @@ class TrackerResponse:
         # the peers are encoded in a single string
         peers = self.response[b'peers']
         if type(peers) == list:
-            # TODO Implement support for dictionary peer list
             logging.debug('Dictionary model peers are returned by tracker')
-            raise NotImplementedError()
+            return [(p[b'ip'].decode('utf-8'), p[b'port']) for p in peers]
         else:
             logging.debug('Binary model peers are returned by tracker')
 
